@@ -1,0 +1,20 @@
+environment: dev
+
+catalog: retail_dev
+
+schemas:
+  landing: landing
+  bronze: bronze
+  silver: silver
+  gold: gold
+  control: control
+
+volume:
+  catalog: retail_dev
+  schema: landing
+  name: source_files
+
+settings:
+  log_level: DEBUG
+  fail_on_data_quality_error: true
+  enable_debug_output: true

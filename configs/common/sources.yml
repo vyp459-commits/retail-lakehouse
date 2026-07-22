@@ -1,0 +1,28 @@
+sources:
+  dummyjson:
+    source_type: rest_api
+    base_url: https://dummyjson.com
+    enabled: true
+
+    endpoints:
+      products:
+        path: /products
+        bronze_table: products_raw
+
+      users:
+        path: /users
+        bronze_table: users_raw
+
+      carts:
+        path: /carts
+        bronze_table: carts_raw
+
+    pagination:
+      type: offset
+      limit_parameter: limit
+      offset_parameter: skip
+      page_size: 100
+
+    request:
+      timeout_seconds: 30
+      max_retries: 3
