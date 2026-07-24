@@ -1,28 +1,106 @@
+metadata_version: "1.0"
+
 sources:
-  dummyjson:
+  - source_id: dummyjson
+    source_name: DummyJSON
     source_type: rest_api
-    base_url: https://dummyjson.com
     enabled: true
 
-    endpoints:
-      products:
-        path: /products
-        bronze_table: products_raw
-
-      users:
-        path: /users
-        bronze_table: users_raw
-
-      carts:
-        path: /carts
-        bronze_table: carts_raw
-
-    pagination:
-      type: offset
-      limit_parameter: limit
-      offset_parameter: skip
-      page_size: 100
-
-    request:
+    connection:
+      base_url: https://dummyjson.com
+      authentication_type: none
       timeout_seconds: 30
-      max_retries: 3
+      verify_ssl: true
+
+    retry:
+      enabled: true
+      max_attempts: 3
+      backoff_seconds: 5
+
+    endpoints:
+      - endpoint_id: dummyjson_products
+        enabled: true
+
+        request:
+          method: GET
+          path: /products
+          headers: {}
+          query_parameters: {}
+
+        pagination:
+          enabled: true
+          type: offset
+          page_size: 100
+          limit_parameter: limit
+          offset_parameter: skip
+          total_count_field: total
+          records_field: products
+
+        destination:
+          schema: bronze
+          table: dummyjson_products_raw
+          write_mode: append
+
+        ingestion:
+          load_type: full
+          primary_keys:
+            - id
+          watermark_column: null
+
+      - endpoint_id: dummyjson_users
+        enabled: true
+
+        request:
+          method: GET
+          path: /users
+          headers: {}
+          query_parameters: {}
+
+        pagination:
+          enabled: true
+          type: offset
+          page_size: 100
+          limit_parameter: limit
+          offset_parameter: skip
+          total_count_field: total
+          records_field: users
+
+        destination:
+          schema: bronze
+          table: dummyjson_users_raw
+          write_mode: append
+
+        ingestion:
+          load_type: full
+          primary_keys:
+            - id
+          watermark_column: null
+
+      - endpoint_id: dummyjson_carts
+        enabled: true
+
+        request:
+          method: GET
+          path: /carts
+          headers: {}
+          query_parameters: {}
+
+        pagination:
+          enabled: true
+          type: offset
+          page_size: 100
+          limit_parameter: limit
+          offset_parameter: skip
+          total_count_field: total
+          records_field: carts
+
+        destination:
+          schema: bronze
+          table: dummyjson_carts_raw
+          write_mode: append
+
+        ingestion:
+          load_type: full
+          primary_keys:
+            - id
+          watermark_column: null
